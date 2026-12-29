@@ -49,7 +49,11 @@ class WorkflowBuilder extends Component
      */
     public function authorize($ability, $arguments = [])
     {
-        return Response::allow();
+        if (! config('forgepulse.permissions.enabled', true)) {
+            return Response::allow();
+        }
+
+        return parent::authorize($ability, $arguments);
     }
 
     /**
