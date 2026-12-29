@@ -6,6 +6,7 @@ namespace AlizHarb\ForgePulse\Policies;
 
 use AlizHarb\ForgePulse\Models\Workflow;
 use Illuminate\Auth\Access\HandlesAuthorization;
+use Illuminate\Contracts\Auth\Authenticatable;
 
 /**
  * Workflow Policy
@@ -19,7 +20,7 @@ class WorkflowPolicy
     /**
      * Determine whether the user can view any workflows.
      *
-     * @param  \Illuminate\Contracts\Auth\Authenticatable  $user
+     * @param  Authenticatable  $user
      */
     public function viewAny($user): bool
     {
@@ -29,7 +30,7 @@ class WorkflowPolicy
     /**
      * Determine whether the user can view the workflow.
      *
-     * @param  \Illuminate\Contracts\Auth\Authenticatable  $user
+     * @param  Authenticatable  $user
      */
     public function view($user, Workflow $workflow): bool
     {
@@ -58,7 +59,7 @@ class WorkflowPolicy
     /**
      * Determine whether the user can create workflows.
      *
-     * @param  \Illuminate\Contracts\Auth\Authenticatable  $user
+     * @param  Authenticatable  $user
      */
     public function create($user): bool
     {
@@ -75,7 +76,7 @@ class WorkflowPolicy
     /**
      * Determine whether the user can update the workflow.
      *
-     * @param  \Illuminate\Contracts\Auth\Authenticatable  $user
+     * @param  Authenticatable  $user
      */
     public function update($user, Workflow $workflow): bool
     {
@@ -101,7 +102,7 @@ class WorkflowPolicy
     /**
      * Check if user has any of the specified roles.
      *
-     * @param  \Illuminate\Contracts\Auth\Authenticatable  $user
+     * @param  Authenticatable  $user
      * @param  array<string>  $roles
      */
     protected function userHasRole($user, array $roles): bool

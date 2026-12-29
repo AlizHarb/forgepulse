@@ -40,7 +40,7 @@ class WorkflowCompletedNotification extends Notification
      */
     public function toMail(object $_notifiable): MailMessage
     {
-        return (new MailMessage())
+        return (new MailMessage)
             ->subject('Workflow Completed: '.$this->execution->workflow->name)
             ->line('Your workflow has completed successfully.')
             ->line('Workflow: '.$this->execution->workflow->name)

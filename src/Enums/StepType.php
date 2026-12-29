@@ -4,6 +4,14 @@ declare(strict_types=1);
 
 namespace AlizHarb\ForgePulse\Enums;
 
+use AlizHarb\ForgePulse\Services\StepHandlers\ActionHandler;
+use AlizHarb\ForgePulse\Services\StepHandlers\ConditionHandler;
+use AlizHarb\ForgePulse\Services\StepHandlers\DelayHandler;
+use AlizHarb\ForgePulse\Services\StepHandlers\EventHandler;
+use AlizHarb\ForgePulse\Services\StepHandlers\JobHandler;
+use AlizHarb\ForgePulse\Services\StepHandlers\NotificationHandler;
+use AlizHarb\ForgePulse\Services\StepHandlers\WebhookHandler;
+
 /**
  * Step Type Enum
  *
@@ -57,13 +65,13 @@ enum StepType: string
     public function handlerClass(): string
     {
         return match ($this) {
-            self::ACTION => \AlizHarb\ForgePulse\Services\StepHandlers\ActionHandler::class,
-            self::CONDITION => \AlizHarb\ForgePulse\Services\StepHandlers\ConditionHandler::class,
-            self::DELAY => \AlizHarb\ForgePulse\Services\StepHandlers\DelayHandler::class,
-            self::NOTIFICATION => \AlizHarb\ForgePulse\Services\StepHandlers\NotificationHandler::class,
-            self::WEBHOOK => \AlizHarb\ForgePulse\Services\StepHandlers\WebhookHandler::class,
-            self::EVENT => \AlizHarb\ForgePulse\Services\StepHandlers\EventHandler::class,
-            self::JOB => \AlizHarb\ForgePulse\Services\StepHandlers\JobHandler::class,
+            self::ACTION => ActionHandler::class,
+            self::CONDITION => ConditionHandler::class,
+            self::DELAY => DelayHandler::class,
+            self::NOTIFICATION => NotificationHandler::class,
+            self::WEBHOOK => WebhookHandler::class,
+            self::EVENT => EventHandler::class,
+            self::JOB => JobHandler::class,
         };
     }
 

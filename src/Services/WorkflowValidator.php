@@ -6,6 +6,7 @@ namespace AlizHarb\ForgePulse\Services;
 
 use AlizHarb\ForgePulse\Models\Workflow;
 use AlizHarb\ForgePulse\Models\WorkflowStep;
+use Illuminate\Database\Eloquent\Collection;
 
 /**
  * Workflow Validator Service
@@ -91,13 +92,13 @@ class WorkflowValidator
      */
     protected function detectCircularDependencies(Workflow $workflow): void
     {
-        /** @var \Illuminate\Database\Eloquent\Collection<int, \AlizHarb\ForgePulse\Models\WorkflowStep> $steps */
+        /** @var Collection<int, WorkflowStep> $steps */
         $steps = $workflow->steps;
         $visited = [];
         $recursionStack = [];
 
         foreach ($steps->whereNull('parent_step_id') as $rootStep) {
-            /** @var \AlizHarb\ForgePulse\Models\WorkflowStep $rootStep */
+            /** @var WorkflowStep $rootStep */
             if ($this->hasCircularDependency($rootStep, $steps, $visited, $recursionStack)) {
                 throw new \InvalidArgumentException(
                     'Circular dependency detected in workflow steps'
@@ -109,8 +110,8 @@ class WorkflowValidator
     /**
      * Check if a step has circular dependencies.
      *
-     * @param  \AlizHarb\ForgePulse\Models\WorkflowStep  $step  Current step
-     * @param  \Illuminate\Database\Eloquent\Collection<int, \AlizHarb\ForgePulse\Models\WorkflowStep>  $allSteps  All workflow steps
+     * @param  WorkflowStep  $step  Current step
+     * @param  Collection<int, WorkflowStep>  $allSteps  All workflow steps
      * @param  array<int, bool>  $visited  Visited steps
      * @param  array<int, bool>  $recursionStack  Current recursion stack
      * @return bool Whether circular dependency exists
@@ -134,7 +135,7 @@ class WorkflowValidator
         $children = $allSteps->where('parent_step_id', $stepId);
 
         foreach ($children as $child) {
-            /** @var \AlizHarb\ForgePulse\Models\WorkflowStep $child */
+            /** @var WorkflowStep $child */
             if ($this->hasCircularDependency($child, $allSteps, $visited, $recursionStack)) {
                 return true;
             }

@@ -8,6 +8,7 @@ use AlizHarb\ForgePulse\Enums\LogStatus;
 use AlizHarb\ForgePulse\Events\StepExecuted;
 use AlizHarb\ForgePulse\Events\WorkflowCompleted;
 use AlizHarb\ForgePulse\Events\WorkflowFailed;
+use AlizHarb\ForgePulse\Exceptions\StepTimeoutException;
 use AlizHarb\ForgePulse\Models\WorkflowExecution;
 use AlizHarb\ForgePulse\Models\WorkflowExecutionLog;
 use AlizHarb\ForgePulse\Models\WorkflowStep;
@@ -121,7 +122,7 @@ final readonly class WorkflowEngine
             }
 
             return $context;
-        } catch (\AlizHarb\ForgePulse\Exceptions\StepTimeoutException $e) {
+        } catch (StepTimeoutException $e) {
             $log->markAsFailed($e->getMessage());
 
             $this->logExecution(

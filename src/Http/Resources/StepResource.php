@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace AlizHarb\ForgePulse\Http\Resources;
 
+use AlizHarb\ForgePulse\Models\WorkflowStep;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * Step API Resource
  *
- * @mixin \AlizHarb\ForgePulse\Models\WorkflowStep
+ * @mixin WorkflowStep
  */
 class StepResource extends JsonResource
 {

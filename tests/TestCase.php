@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace AlizHarb\ForgePulse\Tests;
 
+use AlizHarb\ForgePulse\ForgePulseServiceProvider;
+use Illuminate\Foundation\Application;
+use Livewire\LivewireServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 
 /**
@@ -24,21 +27,21 @@ class TestCase extends Orchestra
     /**
      * Get package providers.
      *
-     * @param  \Illuminate\Foundation\Application  $app
+     * @param  Application  $app
      * @return array<int, class-string>
      */
     protected function getPackageProviders($app)
     {
         return [
-            \Livewire\LivewireServiceProvider::class,
-            \AlizHarb\ForgePulse\ForgePulseServiceProvider::class,
+            LivewireServiceProvider::class,
+            ForgePulseServiceProvider::class,
         ];
     }
 
     /**
      * Define environment setup.
      *
-     * @param  \Illuminate\Foundation\Application  $app
+     * @param  Application  $app
      */
     protected function getEnvironmentSetUp($app): void
     {

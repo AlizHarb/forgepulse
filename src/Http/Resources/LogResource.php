@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace AlizHarb\ForgePulse\Http\Resources;
 
+use AlizHarb\ForgePulse\Models\WorkflowExecutionLog;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * Log API Resource
  *
- * @mixin \AlizHarb\ForgePulse\Models\WorkflowExecutionLog
+ * @mixin WorkflowExecutionLog
  */
 class LogResource extends JsonResource
 {

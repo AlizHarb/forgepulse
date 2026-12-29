@@ -6,6 +6,7 @@ namespace AlizHarb\ForgePulse\Services;
 
 use AlizHarb\ForgePulse\Models\Workflow;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 /**
  * Template Manager Service
@@ -159,7 +160,7 @@ class TemplateManager
      */
     protected function generateFilename(Workflow $workflow): string
     {
-        $slug = \Illuminate\Support\Str::slug($workflow->name);
+        $slug = Str::slug($workflow->name);
         $timestamp = now()->format('Y-m-d-His');
 
         return "{$slug}-{$timestamp}.json";

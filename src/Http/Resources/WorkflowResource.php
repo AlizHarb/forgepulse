@@ -4,13 +4,14 @@ declare(strict_types=1);
 
 namespace AlizHarb\ForgePulse\Http\Resources;
 
+use AlizHarb\ForgePulse\Models\Workflow;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
  * Workflow API Resource
  *
- * @mixin \AlizHarb\ForgePulse\Models\Workflow
+ * @mixin Workflow
  */
 class WorkflowResource extends JsonResource
 {

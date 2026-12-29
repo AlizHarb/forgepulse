@@ -4,15 +4,23 @@ declare(strict_types=1);
 
 namespace AlizHarb\ForgePulse\Models;
 
+use AlizHarb\ForgePulse\Database\Factories\WorkflowFactory;
+use AlizHarb\ForgePulse\Enums\ExecutionStatus;
 use AlizHarb\ForgePulse\Enums\WorkflowStatus;
 use AlizHarb\ForgePulse\Events\WorkflowStarted;
+use AlizHarb\ForgePulse\Jobs\ExecuteWorkflowJob;
+use AlizHarb\ForgePulse\Services\WorkflowEngine;
+use AlizHarb\ForgePulse\Services\WorkflowValidator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 /**
  * Workflow Model
@@ -32,25 +40,25 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property int|string|null $user_id Owner user ID
  * @property int|null $team_id Owner team ID
  * @property string $version Workflow version (semantic versioning)
- * @property \Illuminate\Support\Carbon $created_at Creation timestamp
- * @property \Illuminate\Support\Carbon $updated_at Last update timestamp
- * @property \Illuminate\Support\Carbon|null $deleted_at Soft delete timestamp
- * @property-read \Illuminate\Database\Eloquent\Collection<int, WorkflowStep> $steps
- * @property-read \Illuminate\Database\Eloquent\Collection<int, WorkflowExecution> $executions
- * @property-read \Illuminate\Database\Eloquent\Collection<int, WorkflowVersion> $versions
- * @property-read \Illuminate\Database\Eloquent\Model $user
- * @property-read \Illuminate\Database\Eloquent\Model $team
+ * @property Carbon $created_at Creation timestamp
+ * @property Carbon $updated_at Last update timestamp
+ * @property Carbon|null $deleted_at Soft delete timestamp
+ * @property-read Collection<int, WorkflowStep> $steps
+ * @property-read Collection<int, WorkflowExecution> $executions
+ * @property-read Collection<int, WorkflowVersion> $versions
+ * @property-read Model $user
+ * @property-read Model $team
  *
  * @method static Builder<Workflow> active() Scope to only active workflows
  * @method static Builder<Workflow> templates() Scope to only template workflows
  * @method static Builder<Workflow> forUser(int $userId) Scope to workflows for specific user
  * @method static Builder<Workflow> forTeam(int $teamId) Scope to workflows for specific team
  *
- * @mixin \Illuminate\Database\Eloquent\Model
+ * @mixin Model
  */
 class Workflow extends Model
 {
-    /** @use HasFactory<\AlizHarb\ForgePulse\Database\Factories\WorkflowFactory> */
+    /** @use HasFactory<WorkflowFactory> */
     use HasFactory;
 
     use SoftDeletes;
@@ -88,27 +96,27 @@ class Workflow extends Model
     /**
      * Create a new factory instance for the model.
      *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory<static>
+     * @return Factory<static>
      */
     /**
      * Create a new factory instance for the model.
      *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory<static>
+     * @return Factory<static>
      */
-    protected static function newFactory(): \Illuminate\Database\Eloquent\Factories\Factory
+    protected static function newFactory(): Factory
     {
-        /** @var \Illuminate\Database\Eloquent\Factories\Factory<static> */
-        return \AlizHarb\ForgePulse\Database\Factories\WorkflowFactory::new();
+        /** @var Factory<static> */
+        return WorkflowFactory::new();
     }
 
     /**
      * Get the user that owns the workflow.
      *
-     * @return BelongsTo<\Illuminate\Database\Eloquent\Model, $this>
+     * @return BelongsTo<Model, $this>
      */
     public function user(): BelongsTo
     {
-        /** @var class-string<\Illuminate\Database\Eloquent\Model> $model */
+        /** @var class-string<Model> $model */
         $model = config('auth.providers.users.model');
 
         return $this->belongsTo($model);
@@ -117,11 +125,11 @@ class Workflow extends Model
     /**
      * Get the team that owns the workflow.
      *
-     * @return BelongsTo<\Illuminate\Database\Eloquent\Model, $this>
+     * @return BelongsTo<Model, $this>
      */
     public function team(): BelongsTo
     {
-        /** @var class-string<\Illuminate\Database\Eloquent\Model> $model */
+        /** @var class-string<Model> $model */
         $model = config('forgepulse.teams.model', 'App\\Models\\Team');
 
         return $this->belongsTo($model);
@@ -226,16 +234,16 @@ class Workflow extends Model
 
         $execution = $this->executions()->create([
             'user_id' => auth()->id(),
-            'status' => \AlizHarb\ForgePulse\Enums\ExecutionStatus::PENDING,
+            'status' => ExecutionStatus::PENDING,
             'context' => $context,
         ]);
 
         event(new WorkflowStarted($execution));
 
         if ($async) {
-            \AlizHarb\ForgePulse\Jobs\ExecuteWorkflowJob::dispatch($execution);
+            ExecuteWorkflowJob::dispatch($execution);
         } else {
-            app(\AlizHarb\ForgePulse\Services\WorkflowEngine::class)->execute($execution);
+            app(WorkflowEngine::class)->execute($execution);
         }
 
         return $execution;
@@ -250,7 +258,7 @@ class Workflow extends Model
      */
     public function validate(): bool
     {
-        return app(\AlizHarb\ForgePulse\Services\WorkflowValidator::class)->validate($this);
+        return app(WorkflowValidator::class)->validate($this);
     }
 
     /**

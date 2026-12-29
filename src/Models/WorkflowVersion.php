@@ -6,6 +6,7 @@ namespace AlizHarb\ForgePulse\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * Workflow Version Model
@@ -21,10 +22,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property array<string, mixed>|null $configuration
  * @property array<int, array<string, mixed>> $steps_snapshot
  * @property int|null $created_by
- * @property \Illuminate\Support\Carbon $created_at
- * @property \Illuminate\Support\Carbon|null $restored_at
+ * @property Carbon $created_at
+ * @property Carbon|null $restored_at
  * @property-read Workflow $workflow
- * @property-read \Illuminate\Database\Eloquent\Model|null $creator
+ * @property-read Model|null $creator
  */
 class WorkflowVersion extends Model
 {
@@ -75,14 +76,14 @@ class WorkflowVersion extends Model
     /**
      * Get the user who created this version.
      *
-     * @return BelongsTo<\Illuminate\Database\Eloquent\Model, $this>
+     * @return BelongsTo<Model, $this>
      */
     public function creator(): BelongsTo
     {
-        /** @var class-string<\Illuminate\Database\Eloquent\Model> $model */
+        /** @var class-string<Model> $model */
         $model = config('auth.providers.users.model', 'App\\Models\\User');
 
-        /** @var BelongsTo<\Illuminate\Database\Eloquent\Model, $this> */
+        /** @var BelongsTo<Model, $this> */
         return $this->belongsTo($model, 'created_by');
     }
 

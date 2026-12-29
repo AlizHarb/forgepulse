@@ -1,6 +1,7 @@
 <?php
 
 use AlizHarb\ForgePulse\Models\Workflow;
+use AlizHarb\ForgePulse\Models\WorkflowExecution;
 use AlizHarb\ForgePulse\Models\WorkflowStep;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
@@ -34,7 +35,7 @@ it('can execute a workflow', function () {
 
     $execution = $workflow->execute(['test' => 'data']);
 
-    expect($execution)->toBeInstanceOf(\AlizHarb\ForgePulse\Models\WorkflowExecution::class)
+    expect($execution)->toBeInstanceOf(WorkflowExecution::class)
         ->and($execution->status->value)->toBe('pending')
         ->and($execution->context->getArrayCopy())->toBe(['test' => 'data']);
 });
@@ -64,7 +65,7 @@ it('can instantiate from template', function () {
 it('validates workflow structure', function () {
     $workflow = Workflow::factory()->create();
 
-    expect(fn () => $workflow->validate())->toThrow(\InvalidArgumentException::class);
+    expect(fn () => $workflow->validate())->toThrow(InvalidArgumentException::class);
 });
 
 it('scopes active workflows', function () {

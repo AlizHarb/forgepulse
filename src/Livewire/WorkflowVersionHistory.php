@@ -7,6 +7,7 @@ namespace AlizHarb\ForgePulse\Livewire;
 use AlizHarb\ForgePulse\Models\Workflow;
 use AlizHarb\ForgePulse\Models\WorkflowVersion;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\View\View;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -129,7 +130,7 @@ class WorkflowVersionHistory extends Component
     /**
      * Render the component.
      */
-    public function render(): \Illuminate\View\View
+    public function render(): View
     {
         $versions = $this->workflow->versions()->with('creator')->get();
 
