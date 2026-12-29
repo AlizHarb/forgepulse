@@ -57,7 +57,7 @@ class WorkflowBuilder extends Component
      */
     public function mount(Workflow $workflow): void
     {
-        // $this->authorize('update', $workflow);
+        $this->authorize('update', $workflow);
 
         $this->workflow = $workflow;
         $this->gridSnap = config('forgepulse.ui.grid_snap', true);
