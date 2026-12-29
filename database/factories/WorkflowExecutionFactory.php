@@ -7,7 +7,7 @@ use AlizHarb\ForgePulse\Models\WorkflowExecution;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends \Illuminate\Database\Eloquent\Factories\Factory<\AlizHarb\ForgePulse\Models\WorkflowExecution>
+ * @extends Factory<WorkflowExecution>
  */
 class WorkflowExecutionFactory extends Factory
 {

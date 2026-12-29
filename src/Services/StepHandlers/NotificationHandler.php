@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AlizHarb\ForgePulse\Services\StepHandlers;
 
 use AlizHarb\ForgePulse\Models\WorkflowStep;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Notification;
 
 /**
@@ -50,7 +51,7 @@ class NotificationHandler
      *
      * @param  array<int, string|int>  $recipients  Recipient configuration
      * @param  array<string, mixed>  $context  Execution context
-     * @return array<int, \Illuminate\Database\Eloquent\Model> User models
+     * @return array<int, Model> User models
      */
     protected function resolveRecipients(array $recipients, array $context): array
     {

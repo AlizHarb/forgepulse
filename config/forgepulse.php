@@ -1,5 +1,13 @@
 <?php
 
+use AlizHarb\ForgePulse\Services\StepHandlers\ActionHandler;
+use AlizHarb\ForgePulse\Services\StepHandlers\ConditionHandler;
+use AlizHarb\ForgePulse\Services\StepHandlers\DelayHandler;
+use AlizHarb\ForgePulse\Services\StepHandlers\EventHandler;
+use AlizHarb\ForgePulse\Services\StepHandlers\JobHandler;
+use AlizHarb\ForgePulse\Services\StepHandlers\NotificationHandler;
+use AlizHarb\ForgePulse\Services\StepHandlers\WebhookHandler;
+
 return [
     /*
     |--------------------------------------------------------------------------
@@ -203,13 +211,13 @@ return [
     */
 
     'step_types' => [
-        'action' => \AlizHarb\ForgePulse\Services\StepHandlers\ActionHandler::class,
-        'condition' => \AlizHarb\ForgePulse\Services\StepHandlers\ConditionHandler::class,
-        'delay' => \AlizHarb\ForgePulse\Services\StepHandlers\DelayHandler::class,
-        'notification' => \AlizHarb\ForgePulse\Services\StepHandlers\NotificationHandler::class,
-        'webhook' => \AlizHarb\ForgePulse\Services\StepHandlers\WebhookHandler::class,
-        'event' => \AlizHarb\ForgePulse\Services\StepHandlers\EventHandler::class,
-        'job' => \AlizHarb\ForgePulse\Services\StepHandlers\JobHandler::class,
+        'action' => ActionHandler::class,
+        'condition' => ConditionHandler::class,
+        'delay' => DelayHandler::class,
+        'notification' => NotificationHandler::class,
+        'webhook' => WebhookHandler::class,
+        'event' => EventHandler::class,
+        'job' => JobHandler::class,
     ],
 
     /*

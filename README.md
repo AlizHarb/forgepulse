@@ -36,6 +36,16 @@
 - 🚀 **PHP 8.3+ & Laravel 12** - Modern codebase with enums, readonly properties, and attributes
 - ✅ **Fully Tested** - Comprehensive test suite with Pest 3
 
+## 🔗 Connecting Steps in the Visual Editor
+
+To connect steps in the workflow builder:
+
+1. Click the **Connect** button on the step you want to start from.
+2. Click the target step to create the connection.
+3. Press **Esc** or click **Cancel** to exit connect mode.
+
+To remove an existing connection, click the **Disconnect** button on the linked step.
+
 ## 📋 Requirements
 
 - PHP 8.3, 8.4, or 8.5

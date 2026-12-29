@@ -4,13 +4,18 @@ declare(strict_types=1);
 
 namespace AlizHarb\ForgePulse\Models;
 
+use AlizHarb\ForgePulse\Database\Factories\WorkflowStepFactory;
 use AlizHarb\ForgePulse\Enums\StepType;
+use AlizHarb\ForgePulse\Services\ConditionalEvaluator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 /**
  * WorkflowStep Model
@@ -37,22 +42,22 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int|null $timeout Timeout in seconds
  * @property string $execution_mode Execution mode (sequential or parallel)
  * @property string|null $parallel_group Parallel group identifier
- * @property \Illuminate\Support\Carbon $created_at Creation timestamp
- * @property \Illuminate\Support\Carbon $updated_at Last update timestamp
+ * @property Carbon $created_at Creation timestamp
+ * @property Carbon $updated_at Last update timestamp
  * @property-read Workflow $workflow
  * @property-read WorkflowStep|null $parent
- * @property-read \Illuminate\Database\Eloquent\Collection<int, WorkflowStep> $children
- * @property-read \Illuminate\Database\Eloquent\Collection<int, WorkflowExecutionLog> $executionLogs
+ * @property-read Collection<int, WorkflowStep> $children
+ * @property-read Collection<int, WorkflowExecutionLog> $executionLogs
  *
  * @method static Builder<WorkflowStep> enabled() Scope to only enabled steps
  * @method static Builder<WorkflowStep> roots() Scope to only root steps (no parent)
  * @method static Builder<WorkflowStep> ofType(StepType $type) Scope to filter by step type
  *
- * @mixin \Illuminate\Database\Eloquent\Model
+ * @mixin Model
  */
 class WorkflowStep extends Model
 {
-    /** @use HasFactory<\AlizHarb\ForgePulse\Database\Factories\WorkflowStepFactory> */
+    /** @use HasFactory<WorkflowStepFactory> */
     use HasFactory;
 
     /**
@@ -95,12 +100,12 @@ class WorkflowStep extends Model
     /**
      * Create a new factory instance for the model.
      *
-     * @return \Illuminate\Database\Eloquent\Factories\Factory<static>
+     * @return Factory<static>
      */
-    protected static function newFactory(): \Illuminate\Database\Eloquent\Factories\Factory
+    protected static function newFactory(): Factory
     {
-        /** @var \Illuminate\Database\Eloquent\Factories\Factory<static> */
-        return \AlizHarb\ForgePulse\Database\Factories\WorkflowStepFactory::new();
+        /** @var Factory<static> */
+        return WorkflowStepFactory::new();
     }
 
     /**
@@ -199,7 +204,7 @@ class WorkflowStep extends Model
             return true;
         }
 
-        return app(\AlizHarb\ForgePulse\Services\ConditionalEvaluator::class)
+        return app(ConditionalEvaluator::class)
             ->evaluate($this->conditions->getArrayCopy(), $context);
     }
 

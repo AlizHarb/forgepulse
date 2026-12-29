@@ -4,12 +4,14 @@ declare(strict_types=1);
 
 namespace AlizHarb\ForgePulse\Models;
 
+use AlizHarb\ForgePulse\Database\Factories\WorkflowExecutionLogFactory;
 use AlizHarb\ForgePulse\Enums\LogStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Support\Carbon;
 
 /**
  * WorkflowExecutionLog Model
@@ -28,21 +30,21 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property \ArrayObject<string, mixed>|null $output Output data returned from the step
  * @property string|null $error_message Error message if step failed
  * @property int|null $execution_time_ms Execution time in milliseconds
- * @property \Illuminate\Support\Carbon|null $started_at Step start time
- * @property \Illuminate\Support\Carbon|null $completed_at Step completion time
- * @property \Illuminate\Support\Carbon $created_at Creation timestamp
- * @property \Illuminate\Support\Carbon $updated_at Last update timestamp
+ * @property Carbon|null $started_at Step start time
+ * @property Carbon|null $completed_at Step completion time
+ * @property Carbon $created_at Creation timestamp
+ * @property Carbon $updated_at Last update timestamp
  * @property-read WorkflowExecution $execution
  * @property-read WorkflowStep $step
  *
  * @method static Builder<WorkflowExecutionLog> completed() Scope to only completed logs
  * @method static Builder<WorkflowExecutionLog> failed() Scope to only failed logs
  *
- * @mixin \Illuminate\Database\Eloquent\Model
+ * @mixin Model
  */
 class WorkflowExecutionLog extends Model
 {
-    /** @use HasFactory<\AlizHarb\ForgePulse\Database\Factories\WorkflowExecutionLogFactory> */
+    /** @use HasFactory<WorkflowExecutionLogFactory> */
     use HasFactory;
 
     /**

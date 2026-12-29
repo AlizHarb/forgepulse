@@ -1,5 +1,7 @@
 <?php
 
+use AlizHarb\ForgePulse\Tests\TestCase;
+
 /*
 |--------------------------------------------------------------------------
 | Test Case
@@ -12,7 +14,7 @@
 */
 
 uses(
-    AlizHarb\ForgePulse\Tests\TestCase::class,
+    TestCase::class,
 )->in('Feature', 'Unit');
 
 /*

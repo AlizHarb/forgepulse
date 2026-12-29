@@ -6,6 +6,7 @@ namespace AlizHarb\ForgePulse\Livewire;
 
 use AlizHarb\ForgePulse\Models\WorkflowStep;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\View\View;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Validate;
@@ -121,9 +122,9 @@ class WorkflowStepEditor extends Component
     /**
      * Render the component.
      */
-    public function render(): \Illuminate\View\View
+    public function render(): View
     {
-        /** @var \Illuminate\View\View */
+        /** @var View */
         /** @phpstan-ignore argument.type */
         return view('forgepulse::livewire.workflow-step-editor');
     }

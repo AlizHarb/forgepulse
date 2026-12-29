@@ -4,14 +4,17 @@ declare(strict_types=1);
 
 namespace AlizHarb\ForgePulse\Models;
 
+use AlizHarb\ForgePulse\Database\Factories\WorkflowExecutionFactory;
 use AlizHarb\ForgePulse\Enums\ExecutionStatus;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
 use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 
 /**
  * WorkflowExecution Model
@@ -30,29 +33,29 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property \ArrayObject<string, mixed>|null $output Final output data from execution
  * @property string|null $error_message Error message if execution failed
  * @property int $retry_count Number of retry attempts
- * @property \Illuminate\Support\Carbon|null $started_at Execution start time
- * @property \Illuminate\Support\Carbon|null $completed_at Execution completion time
- * @property \Illuminate\Support\Carbon|null $paused_at Execution pause time
+ * @property Carbon|null $started_at Execution start time
+ * @property Carbon|null $completed_at Execution completion time
+ * @property Carbon|null $paused_at Execution pause time
  * @property string|null $pause_reason Reason for pausing execution
- * @property \Illuminate\Support\Carbon|null $scheduled_at Scheduled execution time
+ * @property Carbon|null $scheduled_at Scheduled execution time
  * @property \ArrayObject<string, mixed>|null $schedule_config Recurring schedule configuration
- * @property \Illuminate\Support\Carbon $created_at Creation timestamp
- * @property \Illuminate\Support\Carbon $updated_at Last update timestamp
+ * @property Carbon $created_at Creation timestamp
+ * @property Carbon $updated_at Last update timestamp
  * @property-read int|null $duration Execution duration in seconds (computed)
  * @property-read Workflow $workflow
- * @property-read \Illuminate\Database\Eloquent\Model|null $user
- * @property-read \Illuminate\Database\Eloquent\Collection<int, WorkflowExecutionLog> $logs
+ * @property-read Model|null $user
+ * @property-read Collection<int, WorkflowExecutionLog> $logs
  *
  * @method static Builder<WorkflowExecution> pending() Scope to only pending executions
  * @method static Builder<WorkflowExecution> running() Scope to only running executions
  * @method static Builder<WorkflowExecution> completed() Scope to only completed executions
  * @method static Builder<WorkflowExecution> failed() Scope to only failed executions
  *
- * @mixin \Illuminate\Database\Eloquent\Model
+ * @mixin Model
  */
 class WorkflowExecution extends Model
 {
-    /** @use HasFactory<\AlizHarb\ForgePulse\Database\Factories\WorkflowExecutionFactory> */
+    /** @use HasFactory<WorkflowExecutionFactory> */
     use HasFactory;
 
     /**
@@ -108,11 +111,11 @@ class WorkflowExecution extends Model
     /**
      * Get the user who initiated the execution.
      *
-     * @return BelongsTo<\Illuminate\Database\Eloquent\Model, $this>
+     * @return BelongsTo<Model, $this>
      */
     public function user(): BelongsTo
     {
-        /** @var class-string<\Illuminate\Database\Eloquent\Model> $model */
+        /** @var class-string<Model> $model */
         $model = config('auth.providers.users.model');
 
         return $this->belongsTo($model);

@@ -3,7 +3,7 @@
 use AlizHarb\ForgePulse\Services\ConditionalEvaluator;
 
 it('evaluates simple equality conditions', function () {
-    $evaluator = new ConditionalEvaluator();
+    $evaluator = new ConditionalEvaluator;
 
     $conditions = ['name' => 'John'];
     $context = ['name' => 'John'];
@@ -12,7 +12,7 @@ it('evaluates simple equality conditions', function () {
 });
 
 it('evaluates complex condition groups', function () {
-    $evaluator = new ConditionalEvaluator();
+    $evaluator = new ConditionalEvaluator;
 
     $conditions = [
         'operator' => 'and',
@@ -28,7 +28,7 @@ it('evaluates complex condition groups', function () {
 });
 
 it('evaluates OR conditions', function () {
-    $evaluator = new ConditionalEvaluator();
+    $evaluator = new ConditionalEvaluator;
 
     $conditions = [
         'operator' => 'or',
@@ -44,7 +44,7 @@ it('evaluates OR conditions', function () {
 });
 
 it('supports various operators', function () {
-    $evaluator = new ConditionalEvaluator();
+    $evaluator = new ConditionalEvaluator;
 
     $tests = [
         [['field' => 'value', 'operator' => '>', 'value' => 5], ['value' => 10], true],

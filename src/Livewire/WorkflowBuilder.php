@@ -7,7 +7,9 @@ namespace AlizHarb\ForgePulse\Livewire;
 use AlizHarb\ForgePulse\Enums\StepType;
 use AlizHarb\ForgePulse\Models\Workflow;
 use AlizHarb\ForgePulse\Models\WorkflowStep;
+use Illuminate\Auth\Access\Response;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\View\View;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
@@ -43,12 +45,12 @@ class WorkflowBuilder extends Component
      *
      * @param  mixed  $ability
      * @param  mixed|array  $arguments
-     * @return \Illuminate\Auth\Access\Response
+     * @return Response
      */
     public function authorize($ability, $arguments = [])
     {
         if (! config('forgepulse.permissions.enabled', true)) {
-            return \Illuminate\Auth\Access\Response::allow();
+            return Response::allow();
         }
 
         return parent::authorize($ability, $arguments);
@@ -143,12 +145,58 @@ class WorkflowBuilder extends Component
     {
         $this->authorize('update', $this->workflow);
 
-        $child = WorkflowStep::find($childId);
-
-        if ($child && $child->workflow_id === $this->workflow->id) {
-            $child->update(['parent_step_id' => $parentId]);
-            $this->refreshSteps();
+        if ($parentId === $childId) {
+            return;
         }
+
+        $child = WorkflowStep::find($childId);
+        $parent = WorkflowStep::find($parentId);
+
+        if (! $child || ! $parent) {
+            return;
+        }
+
+        if ($child->workflow_id !== $this->workflow->id || $parent->workflow_id !== $this->workflow->id) {
+            return;
+        }
+
+        if ($child->parent_step_id === $parentId) {
+            return;
+        }
+
+        if ($this->wouldCreateCycle($parentId, $childId)) {
+            return;
+        }
+
+        $child->update(['parent_step_id' => $parentId]);
+        $this->refreshSteps();
+    }
+
+    /**
+     * Determine whether connecting parentId -> childId would create a cycle.
+     */
+    protected function wouldCreateCycle(int $parentId, int $childId): bool
+    {
+        $currentId = $parentId;
+        $visited = [];
+
+        while ($currentId !== null) {
+            if ($currentId === $childId) {
+                return true;
+            }
+
+            if (in_array($currentId, $visited, true)) {
+                return true;
+            }
+
+            $visited[] = $currentId;
+            $currentId = WorkflowStep::query()
+                ->where('workflow_id', $this->workflow->id)
+                ->whereKey($currentId)
+                ->value('parent_step_id');
+        }
+
+        return false;
     }
 
     /**
@@ -299,9 +347,9 @@ class WorkflowBuilder extends Component
     /**
      * Render the component.
      */
-    public function render(): \Illuminate\View\View
+    public function render(): View
     {
-        /** @var \Illuminate\View\View */
+        /** @var View */
         /** @phpstan-ignore argument.type */
         return view('forgepulse::livewire.workflow-builder');
     }
